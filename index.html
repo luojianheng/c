@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>广州市中小企业数字化转型专项资金分析报告</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .analytics-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+        }
+        .chart-container {
+            height: 400px;
+            position: relative;
+        }
+        .highlight {
+            color: #2a5caa;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <h1 class="text-center mb-5">2025年广州市中小企业数字化转型专项资金分析报告</h1>
+
+        <!-- 执行摘要 -->
+        <div class="analytics-card">
+            <h3>核心洞察</h3>
+            <ul>
+                <li>总扶持资金达<span class="highlight">¥3695.09万元</span>，平均每家获补<span class="highlight">¥49.93万元</span></li>
+                <li>最高单项补助达<span class="highlight">¥100万元</span>（6家企业），最低补助<span class="highlight">¥3.10万元</span></li>
+                <li>资金分配呈现明显梯度：<br>
+                    基础改造（≤50万）占比62% | 重点支持（50-80万）占23% | 标杆项目（≥80万）占15%</li>
+            </ul>
+        </div>
+
+        <!-- 资金分布可视化 -->
+        <div class="analytics-card">
+            <h4 class="mb-4">资金分配结构分析</h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="chart-container">
+                        <canvas id="distributionChart"></canvas>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="chart-container">
+                        <canvas id="tierChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-3">
+                <p>关键发现：</p>
+                <ul>
+                    <li>TOP10企业获得总资金的27%，显示资源向重点企业倾斜</li>
+                    <li>化妆品行业获补企业数量占比18%，但平均补助金额低于制造业12%</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 详细分析 -->
+        <div class="analytics-card">
+            <h4>深度洞察</h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>项目类型分析</h5>
+                    <ul>
+                        <li>智能制造系统占比38%（MES/ERP等）</li>
+                        <li>工业互联网平台项目占21%</li>
+                        <li>研发管理系统占17%</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5>行业分布</h5>
+                    <ul>
+                        <li>装备制造：32家（43%）</li>
+                        <li>化妆品：13家（18%）</li>
+                        <li>电子信息：9家（12%）</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // 资金分布柱状图
+        new Chart(document.getElementById('distributionChart'), {
+            type: 'bar',
+            data: {
+                labels: ['≤20万', '20-40万', '40-60万', '60-80万', '≥80万'],
+                datasets: [{
+                    label: '企业数量',
+                    data: [18, 22, 19, 8, 7],
+                    backgroundColor: ['#4e73df', '#2e59a9', '#17a673', '#2c9faf', '#f6c23e']
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {display: true, text: '补助金额区间分布'}
+                }
+            }
+        });
+
+        // 分级占比饼图
+        new Chart(document.getElementById('tierChart'), {
+            type: 'pie',
+            data: {
+                labels: ['基础改造(≤50万)', '重点支持(50-80万)', '标杆项目(≥80万)'],
+                datasets: [{
+                    data: [46, 17, 11],
+                    backgroundColor: ['#4e73df', '#2e59a9', '#17a673']
+                }]
+            },
+            options: {
+                plugins: {
+                    tooltip: {callbacks: {label: ctx => `${ctx.label}: ${ctx.raw}家 (${ctx.parsed}%)`}}
+                }
+            }
+        });
+    </script>
+</body>
+</html>
